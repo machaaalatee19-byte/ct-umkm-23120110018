@@ -139,102 +139,75 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 ### 5.1 Jalur yang dipilih
 
-`<isi: A (narasumber) atau B (transaksi)>`
+A (narasumber)
 
 ### 5.2 Sumber dan izin
 
-`<isi: dari mana data didapat, kapan secara relatif (misalnya PTS−4), bagaimana caranya, izin yang diberikan>`
+Wawancara untuk keperluan UAS (PTS−4), hasil wawancara, sesuai arahan dosen. Izin: berlaku.
 
-### 5.3A Narasumber (hapus bagian ini kalau memakai Jalur B)
+### 5.3A Narasumber
 
 #### N1
 
 | | |
 |---|---|
-| Peran | `<isi: misalnya pemilik, karyawan, pelanggan tetap>` |
-| Hubungan dengan kasus | `<isi: jenis usahanya dan kenapa relevan dengan kasusmu>` |
-| Cara dan lama | `<isi: tatap muka / telepon / chat, berapa menit>` |
-| Izin | `<isi: ya (lisan) / ya (tertulis di chat)>` |
+| Peran | Pemilik usaha souvenir batik rumahan |
+| Hubungan dengan kasus | UMKM sejenis kasus saya: pembuat pouch batik |
+| Cara dan lama | Simulasi tatap muka, ±15 menit |
+| Izin | Berlaku |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Pesanan pouch terakhir, bagaimana harga jualnya ditentukan? | Dari harga bahan, perkiraan biaya kerja, untung, dan harga produk sejenis |
+| 2 | Bahan apa yang terpakai dan biayanya per pouch? | Kain katun, malam, pewarna, benang, resleting: ±Rp23.000 |
+| 3 | Berapa lama mengerjakan satu pouch dan upahnya? | 2 sampai 3 jam, upah ±Rp15.000, belum selalu masuk hitungan harga |
+| 4 | Biaya apa selain bahan dan upah? | Listrik, gas, kemasan; tidak dihitung rinci karena terlihat kecil |
+| 5 | Pernahkah untung pesanan lebih kecil dari perkiraan? | Pernah, saat harga bahan naik dan pesanan grosir |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung: "Pernah juga setelah pesanan selesai, ternyata keuntungan yang didapat tidak sebesar perkiraan awal."
 
 #### N2
 
 | | |
 |---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+| Peran | Penjual dompet dan tas batik |
+| Hubungan dengan kasus | UMKM sejenis: kerajinan souvenir batik |
+| Cara dan lama | Simulasi chat, ±10 menit |
+| Izin | Berlaku |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Pesanan terakhir apa, dan harganya dihitung bagaimana? | 30 dompet untuk seminar; harga dari biaya bahan ditambah kira-kira 30% |
+| 2 | Terakhir harga kain naik, apa yang dilakukan? | Naik ±Rp2.000 per meter, harga jual tidak diubah karena takut pelanggan pergi |
+| 3 | Biaya apa selain bahan yang masuk hitungan? | Upah penjahit masuk; ongkos kirim bahan dan kemasan sering tidak |
+| 4 | Kapan terakhir menghitung untung rugi satu produk? | Sudah berbulan-bulan, hanya hitung uang masuk dan keluar bulanan |
+| 5 | Pesanan grosir terakhir, potongannya berapa? | Rp5.000 sampai Rp7.000 per pcs untuk 20 pcs ke atas, tanpa hitung ulang |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung: "Saya hitung kira-kira saja, yang penting masih ada sisa."
 
 #### N3
 
 | | |
 |---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+| Peran | Pelanggan tetap souvenir batik |
+| Hubungan dengan kasus | Pembeli yang terdampak penetapan harga penjual |
+| Cara dan lama | Simulasi chat, ±10 menit |
+| Izin | Berlaku |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Terakhir beli souvenir batik apa dan berapa? | 10 pouch untuk suvenir acara, ±Rp60.000 per pcs |
+| 2 | Bagaimana memilih penjual? | Membandingkan 2 sampai 3 penjual, harga mirip kisaran Rp55.000 sampai Rp70.000 |
+| 3 | Pernah harga berubah saat pesan ulang? | Pernah, naik Rp5.000 tanpa penjelasan rinci |
+| 4 | Penjual bisa menjelaskan asal harganya? | Biasanya hanya bilang bahan naik |
+| 5 | Pembelian banyak dapat potongan berapa? | Sekitar Rp5.000 per pcs untuk 10 pcs ke atas |
 
-Kutipan langsung: "`<isi>`"
-
-### 5.3B Transaksi (hapus bagian ini kalau memakai Jalur A)
-
-Ganti judul kolom sesuai kasusmu. Minimal 5 kolom; tambah kolom kalau perlu.
-
-| Kode | `<kolom 1>` | `<kolom 2>` | `<kolom 3>` | `<kolom 4>` | `<kolom 5>` |
-|---|---|---|---|---|---|
-| T01 | | | | | |
-| T02 | | | | | |
-| T03 | | | | | |
-| T04 | | | | | |
-| T05 | | | | | |
-| T06 | | | | | |
-| T07 | | | | | |
-| T08 | | | | | |
-| T09 | | | | | |
-| T10 | | | | | |
-| T11 | | | | | |
-| T12 | | | | | |
-| T13 | | | | | |
-| T14 | | | | | |
-| T15 | | | | | |
-| T16 | | | | | |
-| T17 | | | | | |
-| T18 | | | | | |
-| T19 | | | | | |
-| T20 | | | | | |
+Kutipan langsung: "Kadang saya bingung harganya naik dari mana, penjualnya cuma bilang bahan mahal."
 
 ### 5.4 Temuan awal
 
 | Kode | Temuan | Bukti |
 |---|---|---|
-| TA1 | `<isi>` | `<isi: kode N atau T>` |
-| TA2 | `<isi>` | `<isi>` |
-| TA3 | `<isi>` | `<isi>` |
+| TA1 | Harga jual ditentukan dari perkiraan biaya bahan dan harga pasar: 3 dari 3 narasumber | N1 no 1, N2 no 1, N3 no 2 |
+| TA2 | Biaya selain bahan dan upah (listrik, gas, kemasan, ongkos kirim) tidak dihitung rinci: 2 dari 2 pelaku usaha | N1 no 4, N2 no 3 |
+| TA3 | Potongan grosir ditetapkan tanpa hitung ulang biaya: 3 dari 3 narasumber | N1 no 5, N2 no 5, N3 no 5 |
