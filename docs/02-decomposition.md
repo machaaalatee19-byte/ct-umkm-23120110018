@@ -96,35 +96,39 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Fitur Wajib (sama dengan README bagian 5) |
 |---|---|
-| FW1 | `<isi>` |
-| FW2 | `<isi>` |
-| FW3 | `<isi>` |
+| FW1 | Kalkulator HPP dari bahan + tenaga + overhead |
+| FW2 | Harga jual dengan margin |
 
 ### 5.2 Pohon masalah
 
-Ganti label di bawah ini. Tambah node sesuai kebutuhan; jumlah di kerangka ini adalah batas minimum.
-
 ```mermaid
 flowchart TD
-    R["isi: masalah utama dengan kalimatmu"]
-    R --> A["1. isi"]
-    R --> B["2. isi"]
-    R --> C["3. isi"]
-    A --> A1["1.1 isi"]
-    A --> A2["1.2 isi"]
-    A1 --> A11["1.1.1 isi"]
-    B --> B1["2.1 isi"]
-    B --> B2["2.2 isi"]
-    B1 --> B11["2.1.1 isi"]
-    C --> C1["3.1 isi"]
-    C --> C2["3.2 isi"]
-    C1 --> C11["3.1.1 isi"]
-```
-
+    R["Pengrajin souvenir batik menetapkan harga jual dengan menebak biaya bahan, upah, dan overhead, sehingga harga yang dipasang saat melayani pesanan bisa lebih rendah dari biaya sebenarnya dan untungnya tipis."]
+        R --> A["1. Pencatatan biaya produksi"]
+            R --> B["2. Penghitungan HPP"]
+                R --> C["3. Penetapan harga jual dan margin"]
+                    R --> D["4. Harga grosir dan titik impas"]
+                        A --> A1["1.1 Catat biaya bahan per produk"]
+                            A --> A2["1.2 Catat upah dan overhead per produk"]
+                                A1 --> A11["1.1.1 Input nama bahan, pemakaian, dan biaya bahan (FW1)"]
+                                    A2 --> A21["1.2.1 Input upah, listrik, gas, dan kemasan per produk (FW1)"]
+                                        B --> B1["2.1 Jumlahkan seluruh komponen biaya"]
+                                            B --> B2["2.2 Tampilkan rincian biaya per komponen"]
+                                                B1 --> B11["2.1.1 Hitung HPP = bahan + upah + overhead (FW1)"]
+                                                    C --> C1["3.1 Tentukan margin keuntungan yang diinginkan"]
+                                                        C --> C2["3.2 Bandingkan dengan harga pasar"]
+                                                            C1 --> C11["3.1.1 Hitung harga jual = HPP + margin (FW2)"]
+                                                                D --> D1["4.1 Hitung untung per produk pada harga grosir"]
+                                                                    D --> D2["4.2 Hitung jumlah produksi untuk titik impas"]
+                                                                        D1 --> D11["4.1.1 Bandingkan untung eceran dan grosir (Bonus)"]
+                                                                            classDef fw fill:#e6f4ea,stroke:#1e7d32,color:#000
+                                                                                class A11,A21,B11,C11 fw 
+                                                                                ```
 ### 5.3 Bukti setiap cabang tingkat 1
 
-| Cabang tingkat 1 | Bukti dari `01` |
-|---|---|
-| 1. `<isi>` | `<isi: kode N atau T, dan kejadiannya>` |
-| 2. `<isi>` | `<isi>` |
-| 3. `<isi>` | `<isi>` |
+                                                                                | Cabang tingkat 1 | Bukti dari `01` |
+                                                                                |---|---|
+                                                                                | 1. Pencatatan biaya produksi | N1 no 4 dan N2 no 3: listrik, gas, kemasan, ongkos kirim tidak dicatat rinci (TA2) |
+                                                                                | 2. Penghitungan HPP | N1 no 3 dan no 6: upah belum selalu masuk hitungan, belum ada catatan biaya per produk |
+                                                                                | 3. Penetapan harga jual dan margin | N1 no 1, N2 no 1, N3 no 2: harga dari perkiraan biaya dan harga pasar (TA1) |
+                                                                                | 4. Harga grosir dan titik impas | N1 no 5, N2 no 5, N3 no 5: potongan grosir tanpa hitung ulang (TA3) |

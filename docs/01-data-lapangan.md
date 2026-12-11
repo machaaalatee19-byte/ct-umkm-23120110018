@@ -163,6 +163,7 @@ Wawancara untuk keperluan UAS (PTS−4), hasil wawancara, sesuai arahan dosen. I
 | 3 | Berapa lama mengerjakan satu pouch dan upahnya? | 2 sampai 3 jam, upah ±Rp15.000, belum selalu masuk hitungan harga |
 | 4 | Biaya apa selain bahan dan upah? | Listrik, gas, kemasan; tidak dihitung rinci karena terlihat kecil |
 | 5 | Pernahkah untung pesanan lebih kecil dari perkiraan? | Pernah, saat harga bahan naik dan pesanan grosir |
+| 6 | Bagaimana selama ini mencatat biaya produksi dan untungnya? | Sebagian pembelian bahan dan pemasukan dicatat, tetapi belum ada catatan biaya per produk |
 
 Kutipan langsung: "Pernah juga setelah pesanan selesai, ternyata keuntungan yang didapat tidak sebesar perkiraan awal."
 
