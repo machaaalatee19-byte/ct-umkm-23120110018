@@ -76,12 +76,7 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 ### 5.3 Yang AI salah
 
-| Entri | Apa salahnya | Bagaimana saya tahu |
-|---|---|---|
-| `<isi: J..>` | `<isi>` | `<isi>` |
-| `<isi: J..>` | `<isi>` | `<isi>` |
+
 
 ### 5.4 Kalau mengulang
 
-1. `<isi: hal yang khas kasusmu>`
-2. `<isi: hal yang khas kasusmu>`

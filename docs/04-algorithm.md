@@ -141,50 +141,114 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 Salin blok FW di bawah ini sekali untuk setiap FW. Nomori kasus tepi berurutan di seluruh file (K1, K2, dan seterusnya). Uji tangan ditulis sekali saja, di bagian paling bawah.
 
-### FW1 · `<isi: nama fitur>`
+### FW1 · Kalkulator HPP dari bahan + tenaga + overhead
 
-**Input:** `<isi: nama atribut dari 03 dan tipenya>`
-**Output:** `<isi: hasil dan pesan galat>`
+**Input:** `kodeProduk` (teks), daftar `BAHAN` produk itu (`namaBahan` teks, `biayaBahan` angka), `upahPerProduk` (angka), `overheadPerProduk` (angka).
+**Output:** `hpp` (angka) beserta rincian bahan, upah, dan overhead, atau pesan galat.
 
 **Flowchart**
 
 ```mermaid
 flowchart TD
-    S(["Mulai"]) --> I["isi: baca input"]
-    I --> D1{"isi: keputusan?"}
-    D1 -- "Ya" --> A1["isi: langkah"]
-    D1 -- "Tidak" --> A2["isi: langkah"]
-    A1 --> X(["Selesai"])
-    A2 --> X
-```
+    S(["Mulai"]) --> I["Baca kodeProduk, upahPerProduk, overheadPerProduk, dan daftar BAHAN produk itu"]
+        I --> D1{"Daftar BAHAN kosong?"}
+            D1 -- "Ya" --> E1["Tampilkan galat: Tambahkan minimal satu bahan"]
+                E1 --> X(["Selesai"])
+                    D1 -- "Tidak" --> D2{"upahPerProduk atau overheadPerProduk kosong atau kurang dari 0?"}
+                        D2 -- "Ya" --> E2["Tampilkan galat: Isi upah dan overhead dengan angka 0 atau lebih"]
+                            E2 --> X
+                                D2 -- "Tidak" --> T0["totalBahan ← 0"]
+                                    T0 --> D3{"Masih ada BAHAN yang belum dijumlah?"}
+                                        D3 -- "Ya" --> D4{"biayaBahan bukan angka atau kurang dari 0?"}
+                                            D4 -- "Ya" --> E3["Tampilkan galat: Biaya bahan tidak valid"]
+                                                E3 --> X
+                                                    D4 -- "Tidak" --> T1["totalBahan ← totalBahan + biayaBahan"]
+                                                        T1 --> D3
+                                                            D3 -- "Tidak" --> H["hpp ← totalBahan + upahPerProduk + overheadPerProduk"]
+                                                                H --> O["Tampilkan rincian dan hpp"]
+                                                                    O --> X
+                                                                    ```
 
-**Pseudocode**
+                                                                    **Pseudocode**
 
-```text
-NAMA_PROSES(input)
-  isi
-```
+                                                                    ```text
+                                                                    HITUNG_HPP(kodeProduk, BAHAN, upahPerProduk, overheadPerProduk)
+                                                                      daftar ← semua BAHAN dengan kodeProduk yang sama
+                                                                        JIKA daftar kosong MAKA
+                                                                            KEMBALIKAN galat "Tambahkan minimal satu bahan"
+                                                                              JIKA upahPerProduk kosong ATAU upahPerProduk < 0 ATAU overheadPerProduk kosong ATAU overheadPerProduk < 0 MAKA
+                                                                                  KEMBALIKAN galat "Isi upah dan overhead dengan angka 0 atau lebih"
+                                                                                    totalBahan ← 0
+                                                                                      UNTUK SETIAP bahan DALAM daftar
+                                                                                          JIKA bahan.biayaBahan bukan angka ATAU bahan.biayaBahan < 0 MAKA
+                                                                                                KEMBALIKAN galat "Biaya bahan tidak valid: " + bahan.namaBahan
+                                                                                                    totalBahan ← totalBahan + bahan.biayaBahan
+                                                                                                      hpp ← totalBahan + upahPerProduk + overheadPerProduk
+                                                                                                        KEMBALIKAN hpp
+                                                                                                        ```
 
-**Kasus tepi**
+                                                                                                        **Kasus tepi**
 
-| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
-|---|---|---|---|
-| K1 | `<isi>` | `<isi>` | `<isi>` |
+                                                                                                        | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+                                                                                                        |---|---|---|---|
+                                                                                                        | K1 | Produk belum punya BAHAN sama sekali | Galat "Tambahkan minimal satu bahan"; HPP tidak dihitung | Pola P1: HPP harus lengkap, bukan perkiraan |
+                                                                                                        | K2 | `overheadPerProduk` dikosongkan (bukan 0) | Galat "Isi upah dan overhead dengan angka 0 atau lebih" | Pola P2: overhead sering terlewat (N1 no 4, N2 no 3) |
+                                                                                                        | K3 | `biayaBahan` bernilai -500 | Galat "Biaya bahan tidak valid: " diikuti nama bahan | Aturan input FW1 |
 
-### FW2 · `<isi: nama fitur>`
+                                                                                                        ### FW2 · Harga jual dengan margin
 
-`<isi: salin empat bagian seperti FW1>`
+                                                                                                        **Input:** `hpp` (angka, hasil FW1), `marginPersen` (angka).
+                                                                                                        **Output:** `hargaJual` dan `untung` per produk (angka), atau pesan galat.
 
-### FW3 · `<isi: nama fitur>`
+                                                                                                        **Flowchart**
 
-`<isi: salin empat bagian seperti FW1>`
+                                                                                                        ```mermaid
+                                                                                                        flowchart TD
+                                                                                                            S(["Mulai"]) --> I["Baca hpp dan marginPersen"]
+                                                                                                                I --> D1{"hpp kosong atau kurang dari sama dengan 0?"}
+                                                                                                                    D1 -- "Ya" --> E1["Tampilkan galat: Hitung HPP dulu"]
+                                                                                                                        E1 --> X(["Selesai"])
+                                                                                                                            D1 -- "Tidak" --> D2{"marginPersen kosong atau kurang dari 0?"}
+                                                                                                                                D2 -- "Ya" --> E2["Tampilkan galat: Isi margin dengan angka 0 atau lebih"]
+                                                                                                                                    E2 --> X
+                                                                                                                                        D2 -- "Tidak" --> H["untung ← hpp × marginPersen / 100"]
+                                                                                                                                            H --> J["hargaJual ← hpp + untung"]
+                                                                                                                                                J --> O["Tampilkan hargaJual dan untung"]
+                                                                                                                                                    O --> X
+                                                                                                                                                    ```
 
-### Uji tangan: FW `<isi: nomor FW yang paling rumit>`
+                                                                                                                                                    **Pseudocode**
 
-Input yang dicoba: `<isi>`
+                                                                                                                                                    ```text
+                                                                                                                                                    HITUNG_HARGA_JUAL(hpp, marginPersen)
+                                                                                                                                                      JIKA hpp kosong ATAU hpp <= 0 MAKA
+                                                                                                                                                          KEMBALIKAN galat "Hitung HPP dulu"
+                                                                                                                                                            JIKA marginPersen kosong ATAU marginPersen < 0 MAKA
+                                                                                                                                                                KEMBALIKAN galat "Isi margin dengan angka 0 atau lebih"
+                                                                                                                                                                  untung ← hpp * marginPersen / 100
+                                                                                                                                                                    hargaJual ← hpp + untung
+                                                                                                                                                                      KEMBALIKAN hargaJual, untung
+                                                                                                                                                                      ```
 
-| Langkah | `<variabel 1>` | `<variabel 2>` |
-|---|---|---|
-| `<isi>` | | |
+                                                                                                                                                                      **Kasus tepi**
 
-Output: `<isi>`
+                                                                                                                                                                      | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+                                                                                                                                                                      |---|---|---|---|
+                                                                                                                                                                      | K4 | `marginPersen` = 0 | `hargaJual` = `hpp`, `untung` = 0 (valid, bukan galat) | Aturan input FW2 |
+                                                                                                                                                                      | K5 | FW2 dijalankan sebelum HPP dihitung (`hpp` kosong) | Galat "Hitung HPP dulu" | FW2 bergantung pada hasil FW1 (P1) |
+
+                                                                                                                                                                      ### Uji tangan: FW1
+
+                                                                                                                                                                      Input yang dicoba: pouch batik dengan lima bahan, `upahPerProduk` = 15000, `overheadPerProduk` = 5000.
+
+                                                                                                                                                                      | Langkah | `totalBahan` | `hpp` |
+                                                                                                                                                                      |---|---|---|
+                                                                                                                                                                      | Mulai | 0 | |
+                                                                                                                                                                      | Kain katun, `biayaBahan` 12500 | 12500 | |
+                                                                                                                                                                      | Malam, 3000 | 15500 | |
+                                                                                                                                                                      | Pewarna, 2500 | 18000 | |
+                                                                                                                                                                      | Benang, 1500 | 19500 | |
+                                                                                                                                                                      | Resleting, 3500 | 23000 | |
+                                                                                                                                                                      | `hpp` ← 23000 + 15000 + 5000 | 23000 | 43000 |
+
+                                                                                                                                                                      Output: `hpp` = **Rp43.000**.

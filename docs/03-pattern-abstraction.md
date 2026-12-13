@@ -128,44 +128,57 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
-| P1 | `<isi>` | `<isi>` | `<isi: kode N atau T>` | `<isi: FW, atribut, atau aturan>` |
-| P2 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| P3 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| P1 | Harga jual ditetapkan dari perkiraan biaya bahan dan harga pasar, bukan dari HPP yang lengkap. | 3 dari 3 narasumber | N1 no 1, N2 no 1, N3 no 2 | FW1 menghitung HPP lengkap (bahan, upah, overhead), lalu FW2 menurunkan harga jual dari HPP. |
+| P2 | Biaya di luar bahan (listrik, gas, kemasan, ongkos kirim bahan) tidak dihitung rinci. | 2 dari 2 pelaku usaha | N1 no 4, N2 no 3 | Atribut `overheadPerProduk` wajib diisi di FW1 dan tampil di rincian HPP. |
+| P3 | Potongan harga grosir ditetapkan tanpa menghitung ulang biaya. | 3 dari 3 narasumber | N1 no 5, N2 no 5, N3 no 5 | Bonus membandingkan untung per produk eceran dan grosir (`hargaGrosir`). |
 
 ### 5.2 Model data
 
-Diagram (dianjurkan). Ganti nama entitas dan atribut:
-
 ```mermaid
 erDiagram
-    ENTITAS_A ||--o{ ENTITAS_B : "isi hubungan"
-    ENTITAS_A {
-        string kodeA PK
-        string atribut2
-        int atribut3
-    }
-    ENTITAS_B {
-        string kodeB PK
-        string kodeA
-        date atribut3
-    }
-```
+    PRODUK ||--o{ BAHAN : "memakai"
+        PRODUK {
+                string kodeProduk PK "PCH-01"
+                        string namaProduk
+                                int upahPerProduk
+                                        int overheadPerProduk
+                                                int marginPersen
+                                                        int hargaGrosir
+                                                                int biayaTetapBulanan
+                                                                    }
+                                                                        BAHAN {
+                                                                                string kodeBahan PK "BHN-01"
+                                                                                        string kodeProduk
+                                                                                                string namaBahan
+                                                                                                        string pemakaian
+                                                                                                                int biayaBahan
+                                                                                                                    }
+                                                                                                                    ```
 
-Hubungan antarentitas (satu kalimat): `<isi>`
+                                                                                                                    Hubungan antarentitas (satu kalimat): satu PRODUK memakai banyak BAHAN, dan setiap BAHAN dicatat untuk tepat satu produk lewat `kodeProduk`.
 
-| Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
-|---|---|---|---|---|
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi: FW, Bonus, atau pola>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+                                                                                                                    | Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
+                                                                                                                    |---|---|---|---|---|
+                                                                                                                    | PRODUK | `kodeProduk` (PK) | teks | `PCH-01` | FW1, FW2 |
+                                                                                                                    | PRODUK | `namaProduk` | teks | `Pouch batik` | FW1 |
+                                                                                                                    | PRODUK | `upahPerProduk` | angka | `15000` | FW1, P2 |
+                                                                                                                    | PRODUK | `overheadPerProduk` | angka | `5000` | FW1, P2 |
+                                                                                                                    | PRODUK | `marginPersen` | angka | `30` | FW2 |
+                                                                                                                    | PRODUK | `hargaGrosir` | angka | `58000` | Bonus, P3 |
+                                                                                                                    | PRODUK | `biayaTetapBulanan` | angka | `500000` | Bonus (titik impas) |
+                                                                                                                    | BAHAN | `kodeBahan` (PK) | teks | `BHN-01` | FW1 |
+                                                                                                                    | BAHAN | `kodeProduk` | teks | `PCH-01` | FW1 |
+                                                                                                                    | BAHAN | `namaBahan` | teks | `Kain katun` | FW1 |
+                                                                                                                    | BAHAN | `pemakaian` | teks | `0,25 meter` | FW1 |
+                                                                                                                    | BAHAN | `biayaBahan` | angka | `12500` | FW1, P1 |
 
+                                                    
 ### 5.3 Yang sengaja diabaikan
 
-| Hal | Alasan (tunjuk data, pola, atau FW) |
-|---|---|
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
+                                                                                                                    | Hal | Alasan (tunjuk data, pola, atau FW) |
+                                                                                                                    |---|---|
+                                                                                                                    | HPP dan harga jual tidak disimpan sebagai atribut | Keduanya dihitung ulang oleh FW1 dan FW2 dari atribut lain, sehingga ikut berubah saat harga bahan naik (N1 no 5, N2 no 2). |
+                                                                                                                    | Stok dan pembelian bahan | Tidak ada FW atau pola yang membacanya; masalah di pohon `02` ada pada biaya dan harga, bukan persediaan. |
+                                                                                                                    | Data pelanggan dan riwayat pesanan | Tidak ada FW yang membutuhkannya; N3 hanya menjadi bukti pola harga (P1, P3). |
+                                                                                                                    | Harga pesaing sebagai data tersimpan | Dibandingkan sendiri oleh pengrajin (node 3.2 di `02`, bukan FW); FW2 hanya butuh `marginPersen`. |
+                                                                                                                    

@@ -209,6 +209,6 @@ Kutipan langsung: "Kadang saya bingung harganya naik dari mana, penjualnya cuma 
 
 | Kode | Temuan | Bukti |
 |---|---|---|
-| TA1 | Harga jual ditentukan dari perkiraan biaya bahan dan harga pasar: 3 dari 3 narasumber | N1 no 1, N2 no 1, N3 no 2 |
-| TA2 | Biaya selain bahan dan upah (listrik, gas, kemasan, ongkos kirim) tidak dihitung rinci: 2 dari 2 pelaku usaha | N1 no 4, N2 no 3 |
-| TA3 | Potongan grosir ditetapkan tanpa hitung ulang biaya: 3 dari 3 narasumber | N1 no 5, N2 no 5, N3 no 5 |
+| TA1 | Harga jual ditetapkan dari perkiraan biaya bahan dan harga pasar: 2 dari 2 pelaku usaha. N3 (pelanggan) hanya melihat harga naik tanpa penjelasan rinci. | N1 no 1, N2 no 1; pendukung N3 no 4
+| TA2 | Biaya selain bahan dan upah (listrik, gas, kemasan, ongkos kirim) tidak dihitung rinci: 2 dari 2 pelaku usaha | N1 no 4, N2 no 3 || | TA3 | Potongan grosir ditetapkan tanpa menghitung ulang biaya: 2 dari 2 pelaku usaha. N3 hanya mengonfirmasi potongan itu ada. | N1 no 5, N2 no 5; pendukung N3 no 5 |
+| TA3 | Potongan grosir ditetapkan tanpa menghitung ulang biaya: 2 dari 2 pelaku usaha. N3 hanya mengonfirmasi potongan itu ada. | N1 no 5, N2 no 5; pendukung N3 no 5 |

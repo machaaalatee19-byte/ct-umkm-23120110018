@@ -149,28 +149,103 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 | PTS | `<isi>` | `<isi: misalnya J02, J03, J05>` | `<isi: anjuran 3 pilar atau lebih>` |
 | PAS | `<isi>` | `<isi>` | `<isi>` |
 
+### Rekap
+
+| Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
+|---|---|---|---|
+| PTS | 5 | J01, J02, J03 | Decomposition, Pattern Recognition, Algorithm Design, Evaluation |
+| PAS | 0 | - | - |
+
 ### Fase PTS
 
-Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan seterusnya) dan lanjutkan nomornya di fase PAS.
+#### J01 · Daftar FW dan pohon masalah
 
-#### J01 · `<isi: judul singkat>`
+**Tanggal:** `<tanggal sesi>`, minggu PTS−3
 
-**Tanggal:** `<isi>`, minggu `<isi: misalnya PTS−4>`
-
-**Tujuan:** `<isi: apa yang ingin kamu dapatkan dan untuk file mana>`
+**Tujuan:** Mendapatkan daftar Fitur Wajib dan pohon masalah untuk `02-decomposition.md`.
 
 **Prompt:**
 
-> (tool AI: `<isi>`) `<isi: salin persis>`
+> (tool AI: Claude) Gasss lanjut ke 2
 
-**Ringkasan jawaban AI:** `<isi: maksimal 5 kalimat>`
+(Dikirim di percakapan yang sama dengan bank kasus No. 18 dan template docs yang sudah saya unggah.)
 
-**Penilaian saya:** `<isi: benar / salah / kurang>`
+**Ringkasan jawaban AI:** AI menulis tiga Fitur Wajib (input biaya, hitung HPP, hitung harga jual) dan pohon masalah empat cabang yang dilabeli FW1 sampai FW3.
 
-**Koreksi & alasan:** `<isi: jawaban yang benar, bukti pemeriksaan, dan file atau commit tempat koreksi dipakai>`
+**Penilaian saya:** salah
 
-**Pilar CT:** `<isi: Decomposition / Pattern Recognition / Abstraction / Algorithm Design / Evaluation>`
+**Koreksi & alasan:** MVP kasus 18 di bank kasus hanya dua butir yang dipisah koma: "Kalkulator HPP dari bahan + tenaga + overhead" dan "harga jual dengan margin". README bagian 5 menyatakan tiap butir yang dipisah koma menjadi satu FW dan tidak boleh dipecah, jadi FW yang benar ada dua. Bukti: baris No. 18 di spreadsheet bank kasus dan teks aturan README bagian 5, keduanya bisa dibuka ulang. Koreksi dipakai di `docs/02-decomposition.md` bagian 5.1 dan 5.2 serta `README.md` bagian 5 (commit "Perbaiki pohon masalah: FW jadi dua sesuai bank kasus").
 
-### Fase PAS
+**Pilar CT:** Decomposition
 
-Entri setelah rilis `v-pts` ditulis di sini, dengan format yang sama.
+#### J02 · Bukti pohon masalah yang tidak ada
+
+**Tanggal:** `<tanggal sesi>`, minggu PTS−3
+
+**Tujuan:** Memastikan semua bukti di `02` merujuk ke isi `01` yang benar-benar ada.
+
+**Prompt:**
+
+> (tool AI: Claude) Cobaaa lu revisi klo emng sala dong.. sesuikan pokoknya saling intergrasi 1-akhir nnti
+
+**Ringkasan jawaban AI:** AI mengakui bukti cabang 2 di `02` menyebut "N1 no 6" padahal tabel N1 baru sampai no 5, lalu menambahkan pertanyaan no 6 ke tabel N1.
+
+**Penilaian saya:** salah
+
+**Koreksi & alasan:** Saya menghitung baris tabel N1 di `01`: ada 5 baris, sedangkan `02` bagian 5.3 merujuk ke no 6, jadi rujukannya menggantung. Koreksinya menambah baris no 6 (pencatatan biaya produksi) di tabel N1. Setelah itu saya mencocokkan setiap rujukan "N.. no .." di `02` dan `03` dengan tabel di `01`, dan tidak ada yang menggantung. Dipakai di `docs/01-data-lapangan.md` tabel N1 baris 6 (commit "Tambah pertanyaan no 6 di narasumber N1").
+
+**Pilar CT:** Evaluation
+
+#### J03 · Hitungan pola dari data N1 sampai N3
+
+**Tanggal:** `<tanggal sesi>`, minggu PTS−2
+
+**Tujuan:** Menyusun pola P1 sampai P3 beserta hitungan "x dari y" untuk `03-pattern-abstraction.md`.
+
+**Prompt:**
+
+> (tool AI: Claude) Udah niii commit apa dlu stlah itu gas 03 sklian
+
+**Ringkasan jawaban AI:** AI menulis pola P1 dan P3 dengan hitungan "3 dari 3 narasumber" dan N3 ikut jadi bukti.
+
+**Penilaian saya:** salah
+
+**Koreksi & alasan:** Saya memeriksa tiap baris N3 di `01`. N3 adalah pelanggan: no 2 hanya cara memilih penjual, dan no 5 hanya menyebut ada potongan sekitar Rp5.000, sehingga tidak menunjukkan penjual menetapkan harga dari perkiraan atau tidak menghitung ulang biaya. Yang mendukung langsung hanya N1 dan N2, jadi hitungan yang benar "2 dari 2 pelaku usaha" dengan N3 sebagai pendukung. Dipakai di `01` bagian 5.4 (TA1, TA3), `03` bagian 5.1 (P1, P3), dan `02` bagian 5.3 (commit "Koreksi hitungan temuan: N3 hanya pendukung").
+
+**Pilar CT:** Pattern Recognition
+
+#### J04 · Flowchart dan pseudocode FW1 dan FW2
+
+**Tanggal:** `<tanggal sesi>`, minggu PTS−1
+
+**Tujuan:** Mendapatkan flowchart, pseudocode, dan kasus tepi FW1 dan FW2 untuk `04-algorithm.md`.
+
+**Prompt:**
+
+> (tool AI: Claude) Gass 04
+
+**Ringkasan jawaban AI:** AI memberi flowchart dan pseudocode FW1 (HPP) dan FW2 (harga jual), lima kasus tepi K1 sampai K5, dan uji tangan FW1.
+
+**Penilaian saya:** benar
+
+**Koreksi & alasan:** Saya menghitung ulang uji tangan: 12500 + 3000 + 2500 + 1500 + 3500 = 23000, lalu 23000 + 15000 + 5000 = 43000, cocok dengan keluaran FW1 dan tabel N1 di `01`. FW2 dengan HPP 43000 dan margin 30 memberi untung 12900 dan harga jual 55900. Setiap keputusan di kedua flowchart punya dua cabang berlabel, dan nama atributnya sama dengan `03`. Dipakai di `docs/04-algorithm.md`.
+
+**Pilar CT:** Algorithm Design
+
+#### J05 · Rencana kasus uji
+
+**Tanggal:** `<tanggal sesi>`, minggu PTS−1
+
+**Tujuan:** Menyiapkan rencana kasus uji dari kasus tepi `04` untuk `05-testing.md`.
+
+**Prompt:**
+
+> (tool AI: Claude) Lanjut testing md
+
+**Ringkasan jawaban AI:** Saya (FW1, FW2, dan lima kasus tepi) dengan hasil yang diharapkan, dan hasil aktualnya dikosongkan karena aplikasi belum ada.
+
+**Penilaian saya:** kurang
+
+**Koreksi & alasan:** Nama tombol di kolom Langkah ("Hitung HPP", "Hitung harga jual")  Belum ada bukti pemeriksaan, jadi entri ini tidak dihitung sebagai kesalahan AI. Nama tombol akan disamakan dengan aplikasi saat PAS−2. Dipakai di `docs/05-testing.md` bagian 5.
+
+**Pilar CT:** Evaluation

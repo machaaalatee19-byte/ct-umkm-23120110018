@@ -55,14 +55,17 @@ Cek minimum: 6 kasus uji; 3 kasus tepi (U02, U03, U04); FW1 diuji di U01 dan U06
 
 Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang diperiksa dosen. Jangan menghapus judul ini dan jangan menambah bagian baru sesudahnya.
 
-**Lingkungan uji:** link live `<isi>` · perangkat dan browser `<isi>` · versi commit `<isi>`
+**Lingkungan uji:** link live `https://ct-umkm-23120110018.netlify.app` · perangkat dan browser: belum diuji (isi saat PAS−2) · versi commit: belum diuji (isi saat PAS−2)
 
 | ID | Fitur | Langkah/Input | Hasil yang diharapkan | Hasil aktual | Lulus/Gagal | Tindak lanjut |
 |---|---|---|---|---|---|---|
-| U01 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| U02 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| U03 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| U04 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| U05 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| U01 | FW1 | Produk "Pouch batik". Bahan: Kain katun 12500, Malam 3000, Pewarna 2500, Benang 1500, Resleting 3500. Upah 15000, overhead 5000. Klik Hitung HPP. | Rincian bahan Rp23.000, upah Rp15.000, overhead Rp5.000; HPP Rp43.000 | Belum diuji | Belum diuji | |
+| U02 | FW1 (tepi) | Produk tanpa satu pun bahan, upah 15000, overhead 5000. Klik Hitung HPP. (K1) | Pesan "Tambahkan minimal satu bahan"; HPP tidak tampil | Belum diuji | Belum diuji | |
+| U03 | FW1 (tepi) | Satu bahan (Kain katun 12500), upah 15000, kolom overhead dikosongkan. Klik Hitung HPP. (K2) | Pesan "Isi upah dan overhead dengan angka 0 atau lebih" | Belum diuji | Belum diuji | |
+| U04 | FW1 (tepi) | Bahan Kain katun dengan biaya -500, upah 15000, overhead 5000. Klik Hitung HPP. (K3) | Pesan "Biaya bahan tidak valid: Kain katun" | Belum diuji | Belum diuji | |
+| U05 | FW2 | HPP 43000 (hasil U01), margin 30. Klik Hitung harga jual. | Untung Rp12.900; harga jual Rp55.900 | Belum diuji | Belum diuji | |
+| U06 | FW2 (tepi) | HPP 43000, margin 0. Klik Hitung harga jual. (K4) | Harga jual Rp43.000, untung Rp0, tanpa pesan galat | Belum diuji | Belum diuji | |
+| U07 | FW2 (tepi) | Buka halaman baru, langsung klik Hitung harga jual tanpa menghitung HPP. (K5) | Pesan "Hitung HPP dulu" | Belum diuji | Belum diuji | |
+| U08 | FW1 | Ulangi U01, muat ulang halaman, lalu tutup dan buka lagi browser. | Produk "Pouch batik" beserta bahannya masih ada | Belum diuji | Belum diuji | |
 
 Kolom Tindak lanjut boleh kosong hanya untuk kasus yang Lulus.
